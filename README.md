@@ -13,6 +13,7 @@ EventHive is an event management platform database. It stores users (attendees a
 ## Tables
 
 ### `users`
+
 Stores all platform users. A user can be an attendee or an organizer (`role`), and the same account can also book events.
 
 - `id` (PK, identity)
@@ -21,6 +22,7 @@ Stores all platform users. A user can be an attendee or an organizer (`role`), a
 - `created_at`, `updated_at`
 
 ### `events`
+
 Stores events created by organizers.
 
 - `id` (PK, identity)
@@ -31,6 +33,7 @@ Stores events created by organizers.
 - `created_at`, `updated_at`
 
 ### `bookings`
+
 Stores ticket bookings and acts as the junction table between users and events.
 
 - `id` (PK, identity)
@@ -42,20 +45,26 @@ Stores ticket bookings and acts as the junction table between users and events.
 
 ## Relationships & Cardinality
 
-| Relationship | Cardinality | Implementation |
-|---|---|---|
-| User organizes events | One-to-many (1:N) | `events.organizer_id` → `users.id` |
-| User makes bookings | One-to-many (1:N) | `bookings.attendee_id` → `users.id` |
-| Event receives bookings | One-to-many (1:N) | `bookings.event_id` → `events.id` |
-| User attends events | Many-to-many (M:N) | Resolved through `bookings` (`attendee_id`, `event_id`) |
+| Relationship            | Cardinality        | Implementation                                          |
+| ----------------------- | ------------------ | ------------------------------------------------------- |
+| User organizes events   | One-to-many (1:N)  | `events.organizer_id` → `users.id`                      |
+| User makes bookings     | One-to-many (1:N)  | `bookings.attendee_id` → `users.id`                     |
+| Event receives bookings | One-to-many (1:N)  | `bookings.event_id` → `events.id`                       |
+| User attends events     | Many-to-many (M:N) | Resolved through `bookings` (`attendee_id`, `event_id`) |
 
 Notes:
+
 - An organizer is a `users` row with `role = 'organizer'`; organizing is modeled separately from attending.
 - Booking totals are stored as historical snapshots and are not recalculated from the event's current price.
 - Seat availability and the "organizer cannot book own event" rule are enforced with transactional/trigger logic (see `schema.sql`).
 
 ## ERD
-- Public ERD link: [Google Drive Link](https://drive.google.com/drive/folders/1p62rCx6dqJRocZ3LJuJJ05lzB77-G2LZ?usp=sharing)
+
+- Public ERD link: [Google Drive Link](https://drive.google.com/drive/folders/1QJSl07d1sD67hdrhDrYqGjXTA_SNBkOL?usp=drive_link)
+
+## Video
+
+- Video [Link](https://drive.google.com/drive/folders/1ZZN29OwlSUhe1kF5LzYxx6F-sss0c7hE?usp=drive_link)
 
 ## SQL Reports (`queries.sql`)
 
